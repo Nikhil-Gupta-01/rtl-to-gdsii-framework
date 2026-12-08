@@ -1,0 +1,91 @@
+
+# ============================================================
+# VLSI / RTL ENGINEERING - GITIGNORE
+# ============================================================
+
+# Simulation outputs
+*.vvp
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+*.vpd
+*.fsdb
+simv
+simv.daidir/
+csrc/
+
+# Verilator generated files
+obj_dir/
+coverage.dat
+
+# Build outputs
+build/
+builds/
+out/
+*.o
+*.a
+*.so
+
+# Raw waveform directories
+waves/
+
+# EDA generated files
+*.jou
+*.wdb
+*.wlf
+.Xil/
+work/
+transcript
+
+# OpenLane / OpenROAD generated runs
+runs/
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Python virtual environments
+.venv/
+venv/
+
+# Editor and IDE configuration
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Environment variables and credentials
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+id_ed25519
+id_rsa
+
+# ============================================================
+# ENGINEERING FILES TO RETAIN
+#
+# RTL source files
+# Testbenches
+# Makefiles and automation scripts
+# SDC constraints
+# EDA configuration files
+# Architecture documentation
+# Selected engineering reports
+# Waveform screenshots
+# Physical design screenshots
+# ============================================================
