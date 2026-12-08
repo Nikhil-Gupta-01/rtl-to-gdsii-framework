@@ -1,0 +1,48 @@
+
+# Git metadata
+.git/
+**/.git/
+
+# Generated EDA artifacts
+builds/
+reports/
+waves/
+
+**/builds/
+**/reports/
+**/waves/
+**/obj_dir/
+
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Python virtual environments
+.venv/
+venv/
+**/.venv/
+**/venv/
+
+# Temporary and backup files
+*.tmp
+*.swp
+*.bak
+
+# Generated waveforms and logs
+*.vcd
+*.fst
+*.log
+*.vvp
+coverage.dat
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Environment files and credentials
+.env
+.env.*
+*.pem
+*.key
+

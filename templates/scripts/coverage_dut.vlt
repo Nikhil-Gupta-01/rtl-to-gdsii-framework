@@ -1,0 +1,4 @@
+`verilator_config
+
+coverage_off -file "*__TB_TOP__.sv"
+coverage_off -file "*__TB_TOP___regression.sv"

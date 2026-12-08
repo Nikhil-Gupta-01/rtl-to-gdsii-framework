@@ -1,0 +1,220 @@
+# ============================================================
+# 1. DESIGN INFORMATION
+# ============================================================
+
+design:
+  name: __DESIGN__
+  rtl_top: __RTL_TOP__
+  tb_top: __TB_TOP__
+
+# ============================================================
+# 2. SOURCE FILES
+# ============================================================
+
+sources:
+  rtl:
+    - rtl/__RTL_TOP__.sv
+
+  tb:
+    - tb/__TB_TOP__.sv
+
+  tests: []
+  include_dirs: []
+  defines: []
+
+# ============================================================
+# 3. PARAMETER CONFIGURATIONS
+# ============================================================
+
+default_configuration: default
+
+configurations:
+  default: {}
+
+# ============================================================
+# 4. DIRECTED SIMULATION
+# ============================================================
+
+simulation:
+  top: __TB_TOP__
+
+  sources:
+    - tb/__TB_TOP__.sv
+
+  runtime_args: []
+
+  pass_marker: "TEST PASSED"
+  fail_marker: "FATAL:"
+
+  wave_arg: "+VCD="
+  timeout: 120
+
+# ============================================================
+# 5. SEEDED REGRESSION
+# ============================================================
+
+regression:
+  top: __TB_TOP___regression
+
+  sources:
+    - tb/__TB_TOP___regression.sv
+
+  configurations:
+    - default
+
+  seeds:
+    - 101
+    - 202
+    - 303
+
+  cycles: 1000
+
+  seed_arg: "+SEED="
+  cycles_arg: "+CYCLES="
+  wave_arg: "+VCD="
+
+  pass_marker: "REGRESSION PASS"
+  fail_marker: "FATAL:"
+
+  runtime_args: []
+  timeout: 120
+  jobs: 1
+
+# ============================================================
+# 6. CODE COVERAGE
+# ============================================================
+
+coverage:
+  configurations:
+    - default
+
+  seeds:
+    - 101
+    - 202
+    - 303
+
+  cycles: 1000
+
+  flags:
+    - --timing
+    - --trace
+    - --coverage
+    - -Wno-fatal
+
+  control_files:
+    - scripts/coverage_dut.vlt
+
+  merge: true
+  timeout: 600
+
+# ============================================================
+# 7. INVALID PARAMETER TESTING
+# ============================================================
+
+negative_tests: {}
+
+# ============================================================
+# 8. FAULT INJECTION
+# ============================================================
+
+fault_injection:
+  enabled: false
+  timeout: 120
+  cases: {}
+
+# ============================================================
+# 9. EDA TOOLS
+# ============================================================
+
+tools:
+  iverilog:
+    executable: iverilog
+    flags:
+      - -g2012
+      - -Wall
+
+  vvp:
+    executable: vvp
+    flags: []
+
+  verilator:
+    executable: verilator
+    flags:
+      - --lint-only
+      - -Wall
+
+  verilator_coverage:
+    executable: verilator_coverage
+
+  verible:
+    executable: verible-verilog-lint
+    rules: ""
+    flags: []
+
+  yosys:
+    executable: yosys
+    flags: []
+
+  gtkwave:
+    executable: gtkwave
+    flags: []
+
+  graphviz:
+    executable: dot
+    flags: []
+
+  openlane:
+    executable: openlane
+    flags:
+      - --dockerized
+
+# ============================================================
+# 10. TECHNOLOGY MAPPING
+# ============================================================
+
+technology:
+  liberty_env: SKY130_LIBERTY
+  liberty: ""
+
+# ============================================================
+# 11. PHYSICAL DESIGN
+# ============================================================
+
+openlane:
+  config: openlane/config.json
+  design_dir: reports/physical_design
+  flags: []
+  parameter_overrides: true
+  timeout: 7200
+
+# ============================================================
+# 12. OUTPUT DIRECTORIES
+# ============================================================
+
+outputs:
+  builds: builds
+  reports: reports
+  waves: waves
+
+# ============================================================
+# 13. ARTIFACT MANAGEMENT
+# ============================================================
+
+artifacts:
+  waveform_policy: always
+  retain_logs: true
+  retain_builds: true
+  retain_coverage_data: true
+
+# ============================================================
+# 14. REPORT GENERATION
+# ============================================================
+
+reporting:
+  formats:
+    - markdown
+    - json
+    - csv
+
+  dashboard: true
+  output_dir: reports/summary

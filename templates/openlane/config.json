@@ -1,0 +1,23 @@
+
+{
+    "DESIGN_NAME": "__RTL_TOP__",
+
+    "VERILOG_FILES": [
+        "dir::../../rtl/__RTL_TOP__.sv"
+    ],
+
+    "PDK": "sky130A",
+    "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+
+    "CLOCK_PORT": "__CLOCK_PORT__",
+    "CLOCK_PERIOD": __CLOCK_PERIOD__,
+
+    "FP_SIZING": "absolute",
+    "DIE_AREA": [0, 0, 200, 200],
+
+    "PNR_SDC_FILE": "dir::../../constraint/design.sdc",
+    "SIGNOFF_SDC_FILE": "dir::../../constraint/design.sdc",
+
+    "SYNTH_PARAMETERS": []
+}
+
