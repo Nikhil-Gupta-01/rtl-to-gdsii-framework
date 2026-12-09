@@ -39,7 +39,17 @@ work/
 transcript
 
 # OpenLane / OpenROAD generated runs
-runs/
+**/runs/*
+
+# Allow traversal into physical design run directories
+!**/physical_design/runs/RUN_*/
+
+# Ignore intermediate files and directories inside each run
+**/physical_design/runs/RUN_*/*
+
+# Retain final physical design results
+!**/physical_design/runs/RUN_*/final/
+!**/physical_design/runs/RUN_*/final/**
 
 # Python generated files
 __pycache__/
